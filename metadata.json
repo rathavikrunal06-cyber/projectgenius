@@ -1,0 +1,6 @@
+{
+  "name": "Veritas RAG Workbench",
+  "description": "Mini RAG system with Cloud SQL pgvector, MMR retrieval, cross-encoder reranking, grounded inline citations, and a 5-question gold evaluation suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
