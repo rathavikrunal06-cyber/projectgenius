@@ -15,7 +15,7 @@ export const requireAuth = async (
 ) => {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Authentication required. Please sign in with Google.' });
+    return res.status(401).json({ error: 'Authentication required. Please sign in.' });
   }
 
   const token = authHeader.split('Bearer ')[1];

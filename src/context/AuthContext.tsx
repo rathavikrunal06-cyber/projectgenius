@@ -3,6 +3,9 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signOut as firebaseSignOut,
 } from 'firebase/auth';
 import { auth, googleAuthProvider } from '../lib/firebase';
@@ -12,6 +15,9 @@ interface AuthContextValue {
   loading: boolean;
   authError: string | null;
   signInWithGoogle: () => Promise<void>;
+  signInWithEmail: (email: string, password: string) => Promise<void>;
+  registerWithEmail: (email: string, password: string) => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
   getToken: () => Promise<string>;
 }
@@ -53,6 +59,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  // These throw on failure so the sign-in dialog can show the message next to the form.
+  const signInWithEmail = useCallback(async (email: string, password: string) => {
+    setAuthError(null);
+    await signInWithEmailAndPassword(auth, email, password);
+  }, []);
+
+  const registerWithEmail = useCallback(async (email: string, password: string) => {
+    setAuthError(null);
+    await createUserWithEmailAndPassword(auth, email, password);
+  }, []);
+
+  const resetPassword = useCallback(async (email: string) => {
+    await sendPasswordResetEmail(auth, email);
+  }, []);
+
   const signOut = useCallback(async () => {
     setAuthError(null);
     try {
@@ -67,7 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const getToken = useCallback(async () => {
     const current = auth.currentUser;
     if (!current) {
-      throw new Error('Please sign in with Google to use the RAG workspace.');
+      throw new Error('Please sign in to use the RAG workspace.');
     }
     return current.getIdToken();
   }, []);
@@ -79,6 +100,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loading,
         authError,
         signInWithGoogle,
+        signInWithEmail,
+        registerWithEmail,
+        resetPassword,
         signOut,
         getToken,
       }}

@@ -283,7 +283,7 @@ export function KnowledgeBasePanel({
     }
 
     if (!isAuthenticated) {
-      setPreviewError('Sign in with Google to extract and preview PDF text.');
+      setPreviewError('Sign in to extract and preview PDF text.');
       return;
     }
 
@@ -825,7 +825,7 @@ export function KnowledgeBasePanel({
                   onClick={onSignIn}
                   className="px-5 py-2.5 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap"
                 >
-                  Sign in with Google to Index
+                  Sign in to Index
                 </button>
               )}
             </div>

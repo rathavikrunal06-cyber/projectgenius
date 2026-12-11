@@ -1,11 +1,8 @@
 {
-  "projectId": "imposing-datum-3g33w",
-  "appId": "1:160230241178:web:a3f7ca624e0d8b55fe0023",
-  "apiKey": "AIzaSyBSW7mrki-H6JaHxhgQh2fRM2mR8YS6Z8Q",
-  "authDomain": "imposing-datum-3g33w.firebaseapp.com",
-  "storageBucket": "imposing-datum-3g33w.firebasestorage.app",
-  "messagingSenderId": "160230241178",
-  "measurementId": "",
-  "oAuthClientId": "160230241178-9aklo9vrm8f3jpe4cvq7mkcrglvo7n7p.apps.googleusercontent.com",
-  "recaptchaSiteKey": ""
+  "projectId": "projectgenius-8a2bd",
+  "appId": "1:660244426065:web:1f47c18998a92db7b0b770",
+  "apiKey": "AIzaSyAYt0rvOoHpuPV9TXM8S7IJ51CoUEB-Bu0",
+  "authDomain": "projectgenius-8a2bd.firebaseapp.com",
+  "storageBucket": "projectgenius-8a2bd.firebasestorage.app",
+  "messagingSenderId": "660244426065"
 }

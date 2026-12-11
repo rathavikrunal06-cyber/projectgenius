@@ -73,7 +73,7 @@ export function getPipelineConfigSpec(): PipelineConfigSpec {
   const cohereReady = isCohereConfigured();
   return {
     vectorDb: {
-      provider: 'Cloud SQL PostgreSQL 16 + pgvector',
+      provider: 'PostgreSQL + pgvector',
       table: 'rag_chunks',
       indexName: 'rag_chunks_embedding_hnsw_idx',
       indexType: 'HNSW (Hierarchical Navigable Small World)',

@@ -24,7 +24,7 @@ export function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error(
-      'GEMINI_API_KEY is not configured on the server. Add it in Settings > Secrets.'
+      'GEMINI_API_KEY is not configured on the server. Add it to the server environment variables.'
     );
   }
   if (!cachedClient) {

@@ -87,7 +87,7 @@ export function EvalSuitePanel({
             onClick={onSignIn}
             className="px-5 py-2.5 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
           >
-            Sign in with Google to Run Eval
+            Sign in to Run Eval
           </button>
         )}
       </section>

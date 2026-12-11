@@ -155,7 +155,7 @@ export function QueryWorkspace({
                     indexed vectors in pgvector
                   </>
                 ) : (
-                  'Sign in with Google to query your private pgvector index'
+                  'Sign in to query your private pgvector index'
                 )}
               </p>
             </div>
@@ -237,7 +237,7 @@ export function QueryWorkspace({
                   <div className="text-[11px] text-slate-500 mt-0.5">
                     {cohereConfigured
                       ? 'Cohere rerank-v3.5 key detected · Auto prioritizes Cohere'
-                      : 'Add COHERE_API_KEY in Settings > Secrets to enable Cohere rerank-v3.5'}
+                      : 'Add COHERE_API_KEY in server environment variables to enable Cohere rerank-v3.5'}
                   </div>
                 </div>
                 <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
@@ -311,7 +311,7 @@ export function QueryWorkspace({
                   onClick={onSignIn}
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Sign in with Google to Query</span>
+                  <span>Sign in to Query</span>
                 </button>
               )}
             </div>

@@ -1,6 +1,6 @@
 # Veritas RAG Workbench ("Mini RAG" AI Engineer Assessment)
 
-A production-minded, high-accuracy Retrieval-Augmented Generation (RAG) workbench built with **Cloud SQL PostgreSQL 16 + `pgvector`**, **Hybrid Dense + Full-Text Search (RRF)**, **asymmetric task-typed Google Gemini embeddings**, **Maximal Marginal Relevance (MMR)**, **Full-Chunk Cross-Encoder reranking**, **Chain-of-Evidence grounded citations (`[1]`, `[2]`)**, **graceful out-of-scope abstention**, **pre-chunking document preview**, **Recharts corpus analytics**, and a **10-Query Gold Evaluation Suite** (verified at **100% accuracy** with CSV/JSON report export).
+A production-minded, high-accuracy Retrieval-Augmented Generation (RAG) workbench built with **PostgreSQL + `pgvector`**, **Hybrid Dense + Full-Text Search (RRF)**, **asymmetric task-typed Google Gemini embeddings**, **Maximal Marginal Relevance (MMR)**, **Full-Chunk Cross-Encoder reranking**, **Chain-of-Evidence grounded citations (`[1]`, `[2]`)**, **graceful out-of-scope abstention**, **pre-chunking document preview**, **Recharts corpus analytics**, and a **10-Query Gold Evaluation Suite** (verified at **100% accuracy** with CSV/JSON report export).
 
 - **Live App URL:** https://ais-pre-ztytqfh6zj4xaritrwgjjn-975834495732.asia-northeast1.run.app
 - **Resume Link:** `[Add Your Resume Link Here]`
@@ -30,7 +30,7 @@ A production-minded, high-accuracy Retrieval-Augmented Generation (RAG) workbenc
 |    - 768-dimensional L2 unit-normalized Matryoshka vectors                            |
 |         |                                                                             |
 |         v                                                                             |
-|  Cloud SQL PostgreSQL 16 + pgvector (src/db/schema.ts, src/rag/repository.ts)         |
+|  PostgreSQL + pgvector (src/db/schema.ts, src/rag/repository.ts)         |
 |    - Table: public.rag_chunks  |  Index: rag_chunks_embedding_hnsw_idx (HNSW)         |
 |    - Metric: vector_cosine_ops (<=>) + PostgreSQL English FTS (ts_rank_cd)            |
 |    - Upsert: Deterministic SHA-256(source, title) + ACID atomic chunk replacement     |
@@ -83,7 +83,7 @@ A production-minded, high-accuracy Retrieval-Augmented Generation (RAG) workbenc
 
 | Property | Configuration |
 | :--- | :--- |
-| **Hosted Provider** | Cloud SQL for PostgreSQL 16 with `pgvector` extension (`CREATE EXTENSION IF NOT EXISTS vector`) |
+| **Hosted Provider** | PostgreSQL with `pgvector` extension (`CREATE EXTENSION IF NOT EXISTS vector`) |
 | **ORM & Migrations** | Drizzle ORM (`src/db/schema.ts`) + Drizzle Kit (`src/db/drizzle.config.ts`) |
 | **Vector Table / Collection** | `public.rag_chunks` (linked to `public.rag_documents` and `public.users` via `ON DELETE CASCADE`) |
 | **Index Name & Type** | `rag_chunks_embedding_hnsw_idx` — **HNSW** (`USING hnsw (embedding vector_cosine_ops)`) |
@@ -157,7 +157,10 @@ GEMINI_API_KEY="your-gemini-api-key"
 APP_URL="http://localhost:3000"
 COHERE_API_KEY="" # Optional: enables Cohere rerank-v3.5
 
-SQL_HOST="/cloudsql/..." # or PostgreSQL host
+# PostgreSQL with pgvector; tables are created at startup
+DATABASE_URL="postgresql://..."
+# ...or discrete settings
+SQL_HOST="localhost"
 SQL_DB_NAME="your_db"
 SQL_USER="app_user"
 SQL_PASSWORD="app_password"
@@ -172,7 +175,7 @@ npm install
 npm run dev
 ```
 
-The Express + Vite server listens on `http://localhost:3000`. Sign in with Google, click **Load Sample Corpus** in **Knowledge Base** (or upload/preview your own `.txt`, `.md`, `.csv`, `.json`, or `.pdf` files), run queries in **Query & Citations**, and execute or export the 10-pair benchmark in **Gold Eval**.
+The Express + Vite server listens on `http://localhost:3000`. Sign in (email/password or Google), click **Load Sample Corpus** in **Knowledge Base** (or upload/preview your own `.txt`, `.md`, `.csv`, `.json`, or `.pdf` files), run queries in **Query & Citations**, and execute or export the 10-pair benchmark in **Gold Eval**.
 
 ---
 

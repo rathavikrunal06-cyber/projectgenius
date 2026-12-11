@@ -14,6 +14,7 @@ import {
   loadSampleCorpus,
   previewDocumentText,
 } from './lib/api';
+import { AuthDialog } from './components/AuthDialog';
 import { ArchitecturePanel } from './components/ArchitecturePanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { EvalSuitePanel } from './components/EvalSuitePanel';
@@ -32,9 +33,12 @@ import type {
 type ActiveTab = 'query' | 'knowledge' | 'eval' | 'architecture';
 
 export default function App() {
-  const { user, loading: authLoading, authError, signInWithGoogle, signOut, getToken } =
+  const { user, loading: authLoading, authError, signOut, getToken } =
     useAuth();
 
+  const [showAuth, setShowAuth] = useState(false);
+  const openSignIn = useCallback(() => setShowAuth(true), []);
+  const closeSignIn = useCallback(() => setShowAuth(false), []);
   const [activeTab, setActiveTab] = useState<ActiveTab>('query');
   const [config, setConfig] = useState<PipelineConfigSpec | null>(null);
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
@@ -260,7 +264,7 @@ export default function App() {
                 type="button"
                 onClick={() => void signOut()}
                 className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
-                title={`Signed in as ${user.email || 'Google user'}`}
+                title={`Signed in as ${user.email || 'user'}`}
               >
                 <span className="max-w-[140px] truncate">
                   {user.email || 'Account'}
@@ -270,10 +274,10 @@ export default function App() {
             ) : (
               <button
                 type="button"
-                onClick={() => void signInWithGoogle()}
+                onClick={openSignIn}
                 className="px-4 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
               >
-                Sign in with Google
+                Sign in
               </button>
             )}
           </div>
@@ -321,7 +325,7 @@ export default function App() {
               cohereConfigured={Boolean(config?.reranker?.cohereConfigured)}
               documents={documents}
               history={history}
-              onSignIn={() => void signInWithGoogle()}
+              onSignIn={openSignIn}
               onLoadSample={handleLoadSample}
               loadingSample={loadingSample}
               onRunQuery={handleRunQuery}
@@ -340,7 +344,7 @@ export default function App() {
               documents={documents}
               chunkMetrics={chunkMetrics}
               loadingDocs={loadingDocs}
-              onSignIn={() => void signInWithGoogle()}
+              onSignIn={openSignIn}
               onIngest={handleIngest}
               onPreviewExtract={handlePreviewDocument}
               onLoadSample={handleLoadSample}
@@ -360,7 +364,7 @@ export default function App() {
               runningEval={runningEval}
               evalError={evalError}
               onRunEval={handleRunEval}
-              onSignIn={() => void signInWithGoogle()}
+              onSignIn={openSignIn}
             />
           </ErrorBoundary>
         )}
@@ -376,10 +380,12 @@ export default function App() {
         <div className="max-w-[1280px] mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <span>Veritas RAG Workbench</span>
           <span>
-            Cloud SQL pgvector · MMR Retrieval · Cross-Encoder Reranking · Grounded Citations
+            PostgreSQL pgvector · MMR Retrieval · Cross-Encoder Reranking · Grounded Citations
           </span>
         </div>
       </footer>
+
+      {showAuth && !user && <AuthDialog onClose={closeSignIn} />}
     </div>
   );
 }

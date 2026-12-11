@@ -67,7 +67,7 @@ export function ArchitecturePanel({ config }: ArchitecturePanelProps) {
             <line x1="642" y1="72" x2="674" y2="72" stroke="#64748b" strokeWidth="1.5" markerEnd="url(#arrow)" />
 
             <rect x="680" y="36" width="286" height="72" rx="8" fill="#0f172a" />
-            <text x="696" y="62" fill="#ffffff" fontSize="12" fontWeight="600">4. Cloud SQL PostgreSQL + pgvector</text>
+            <text x="696" y="62" fill="#ffffff" fontSize="12" fontWeight="600">4. PostgreSQL + pgvector</text>
             <text x="696" y="80" fill="#cbd5e1" fontSize="11">Table: rag_chunks · HNSW cosine index</text>
             <text x="696" y="95" fill="#cbd5e1" fontSize="11">SHA-256 doc_key atomic upsert</text>
 
@@ -116,7 +116,7 @@ export function ArchitecturePanel({ config }: ArchitecturePanelProps) {
               <div className="flex justify-between gap-4">
                 <dt className="text-slate-500">Provider</dt>
                 <dd className="text-slate-900 font-medium text-right">
-                  {config.vectorDb?.provider ?? 'Cloud SQL PostgreSQL 16 + pgvector'}
+                  {config.vectorDb?.provider ?? 'PostgreSQL + pgvector'}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">

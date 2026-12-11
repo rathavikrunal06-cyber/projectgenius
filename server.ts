@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
 import { requireAuth, AuthRequest } from './src/middleware/auth.ts';
+import { ensureSchema } from './src/db/bootstrap.ts';
 import { extractPdfWithMetadata, extractTextFromPdfBase64 } from './src/lib/gemini.ts';
 import { estimateTokens } from './src/rag/chunker.ts';
 import {
@@ -59,7 +60,7 @@ function formatUpstreamError(error: unknown): { status: number; message: string 
     return {
       status: 500,
       message:
-        'Gemini API key error. Please verify your API key in Settings > Secrets and try again.',
+        'Gemini API key error. Please verify GEMINI_API_KEY in the server environment variables and try again.',
     };
   }
   if (lower.includes('resource_exhausted') || lower.includes('429')) {
@@ -329,6 +330,9 @@ async function createServer() {
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
+
+  // A database problem is logged rather than fatal so the site and health check stay up.
+  await ensureSchema().catch((error) => console.error('[DB] Schema setup failed:', error));
 
   app.listen(PORT, '0.0.0.0', () => {
     console.info(`[Veritas RAG] Server running on http://0.0.0.0:${PORT}`);

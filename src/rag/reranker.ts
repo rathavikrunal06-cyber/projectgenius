@@ -33,7 +33,7 @@ async function rerankWithCohere(
   const apiKey = process.env.COHERE_API_KEY?.trim();
   if (!apiKey) {
     throw new Error(
-      'COHERE_API_KEY is not configured. Add your Cohere API key in Settings > Secrets or switch Reranker Mode to Gemini Cross-Encoder.'
+      'COHERE_API_KEY is not configured. Add your Cohere API key in the server environment variables or switch Reranker Mode to Gemini Cross-Encoder.'
     );
   }
 
@@ -60,7 +60,7 @@ async function rerankWithCohere(
   if (!response.ok) {
     if (response.status === 401 || response.status === 403) {
       throw new Error(
-        'Cohere rejected COHERE_API_KEY (HTTP 401). Verify your key in Settings > Secrets.'
+        'Cohere rejected COHERE_API_KEY (HTTP 401). Verify your key in the server environment variables.'
       );
     }
     if (response.status === 429) {
